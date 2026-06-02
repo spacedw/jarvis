@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JARVIS · MARK 5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script>
+    // En dev apunta directo al backend; en producción nginx proxea /api/
+    window.JARVIS_API_BASE =
+      (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+        ? 'http://localhost:3007'
+        : '';
+  </script>
+  <script type="module" src="../src/app.js"></script>
+</head>
+<body>
+
+  <!-- Cámara fondo -->
+  <div id="camera-bg-wrap" aria-hidden="true">
+    <video id="camera-bg" autoplay playsinline muted></video>
+  </div>
+
+  <!-- Nav -->
+  <a href="/mission-control/" id="nav-mission-control">MISSION CONTROL &#9658;</a>
+
+  <!-- Badge -->
+  <div class="mark-ii-badge" aria-label="JARVIS · MARK 5">
+    <span class="badge-dot"></span>
+    <span>JARVIS · MARK 5</span>
+    <span class="badge-mode badge-mode-free" style="display:none">GRATIS</span>
+    <span class="badge-mode badge-mode-pro" style="display:inline">PRO</span>
+  </div>
+
+  <!-- Canvas 3D (orb) -->
+  <div id="canvas-container"></div>
+
+  <!-- SVG layer para evidencias flotantes -->
+  <svg id="evidence-svg-layer" aria-hidden="true"></svg>
+  <div id="evidence-nodes-layer"></div>
+
+  <!-- Tablero de evidencias -->
+  <aside id="evidence-board" class="evidence-board-panel empty">
+    <div class="evidence-board-title">Tablero de Evidencias</div>
+    <div class="evidence-board-empty">
+      <div class="ebe-pro">
+        <span class="ebe-headline">Pídele a JARVIS que investigue algo para ver resultados aquí.</span>
+      </div>
+    </div>
+    <div id="evidence-board-list" class="evidence-board-list"></div>
+  </aside>
+
+  <!-- Phase log -->
+  <div id="markii-phase-log" class="markii-phase-log" aria-live="polite"></div>
+
+  <!-- UI principal -->
+  <div id="ui-layer">
+    <div id="state-text">JARVIS · CALMADO</div>
+
+    <div id="chat-container">
+      <!-- Diálogo -->
+      <div id="dialog-area">
+        <div id="user-message" class="dialog-msg user hidden"></div>
+        <div id="jarvis-response" class="dialog-msg jarvis hidden"></div>
+      </div>
+
+      <!-- Skill bar -->
+      <div id="skill-bar"></div>
+
+      <!-- Input -->
+      <div id="input-area">
+        <button id="mic-btn" class="mic-hero" type="button" aria-label="Hablar con JARVIS">🎤</button>
+        <div class="mic-hint" id="mic-hint">PULSE PARA HABLAR</div>
+        <div class="text-fallback">
+          <input type="text" id="chat-input" placeholder="o escriba aquí, señor…" autocomplete="off" />
+          <button id="send-btn" type="button">ENVIAR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cámara toggle -->
+  <button id="camera-toggle" type="button" class="camera-toggle is-off" aria-label="Cámara">
+    <span class="cam-dot"></span>
+    <span class="cam-text">CÁMARA · <span id="camera-state-label">APAGADA</span></span>
+  </button>
+
+  <!-- Modal BYOK -->
+  <div id="byok-modal">
+    <div class="byok-card">
+      <div class="byok-title">Bienvenido, señor.</div>
+      <p class="byok-desc">
+        Seleccione su proveedor de IA y conecte su llave de acceso.
+        Todo queda en su navegador — nunca lo almacenamos.
+      </p>
+
+      <!-- Selector de provider -->
+      <div class="byok-provider-group">
+        <label class="byok-provider-label">Proveedor de IA</label>
+        <div class="byok-provider-tabs" id="byok-provider-tabs">
+          <button class="byok-tab active" data-provider="gemini">Google Gemini</button>
+          <button class="byok-tab" data-provider="kimi">Kimi (Moonshot)</button>
+          <button class="byok-tab" data-provider="openai">OpenAI GPT</button>
+        </div>
+      </div>
+
+      <div class="byok-privacy">
+        🔒 Su llave se guarda únicamente en este navegador. Nunca la vemos ni la almacenamos —
+        su cuenta permanece enteramente bajo su control.
+      </div>
+
+      <button class="byok-tutorial-toggle" id="byok-tutorial-toggle">
+        ¿Dónde obtengo mi llave? ▾
+      </button>
+      <div class="byok-tutorial" id="byok-tutorial">
+        <div id="byok-tutorial-gemini">
+          <ol>
+            <li>Vaya a <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a></li>
+            <li>Inicie sesión con su cuenta Google.</li>
+            <li>Pulse <strong>"Create API key"</strong> y cópiela.</li>
+          </ol>
+        </div>
+        <div id="byok-tutorial-kimi" style="display:none">
+          <ol>
+            <li>Vaya a <a href="https://platform.moonshot.cn/console/api-keys" target="_blank">platform.moonshot.cn</a></li>
+            <li>Cree una cuenta y vaya a API Keys.</li>
+            <li>Pulse <strong>"New API Key"</strong> y cópiela.</li>
+          </ol>
+        </div>
+        <div id="byok-tutorial-openai" style="display:none">
+          <ol>
+            <li>Vaya a <a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com/api-keys</a></li>
+            <li>Inicie sesión y pulse <strong>"Create new secret key"</strong>.</li>
+            <li>Cópiela antes de cerrar el diálogo.</li>
+          </ol>
+        </div>
+      </div>
+
+      <a id="byok-link" href="https://aistudio.google.com/apikey" target="_blank" class="byok-link">
+        Abrir Google AI Studio →
+      </a>
+      <input type="password" id="byok-input" placeholder="Pegue aquí su llave" autocomplete="off" />
+      <button id="byok-submit" type="button">Activar JARVIS</button>
+      <div id="byok-error"></div>
+    </div>
+  </div>
+
+</body>
+</html>

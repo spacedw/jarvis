@@ -1,0 +1,23 @@
+services:
+
+  jarvis-backend:
+    build: ./backend
+    container_name: jarvis-backend
+    ports:
+      - "127.0.0.1:3007:3007"
+    environment:
+      - PORT=3007
+      - GOOGLE_TTS_KEY=${GOOGLE_TTS_KEY:-}
+    restart: unless-stopped
+
+  jarvis-frontend:
+    image: nginx:alpine
+    container_name: jarvis-frontend
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:3006:80"
+    depends_on:
+      - jarvis-backend
+    restart: unless-stopped

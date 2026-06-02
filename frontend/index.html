@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>JARVIS — Asistente de inteligencia artificial</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JARVIS — su asistente de IA cinematográfico. Una versión gratuita para conocerlo, una versión Pro para acceder a sus capacidades completas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style/landing.css">
+
+</head>
+<body>
+
+  <!-- Campo de estrellas Three.js de fondo — fixed, cubre todo el viewport,
+       detras de todo el contenido. Da el movimiento cinematografico en
+       TODA la pagina (no solo cerca del nucleo). -->
+  <canvas id="lp-starfield-canvas"></canvas>
+
+  <!-- NAV mínima -->
+  <header class="lp-nav">
+    <div class="lp-nav-inner">
+      <div class="lp-brand">
+        <span class="lp-brand-dot"></span>
+        <span class="lp-brand-name">JARVIS</span>
+      </div>
+      <a class="lp-nav-cta" href="#opciones">Ver opciones</a>
+    </div>
+  </header>
+
+  <!-- HERO general — sin promesas específicas -->
+  <section class="lp-hero">
+    <div class="lp-hero-inner">
+      <div class="lp-eyebrow">MARK 5 · DISPONIBLE</div>
+      <h1 class="lp-hero-title">
+        Su asistente personal<br>
+        <span class="lp-grad">de inteligencia artificial.</span>
+      </h1>
+      <p class="lp-hero-sub">
+        Diseñado para quienes valoran la elegancia, la rapidez y
+        un asistente que entiende cómo se trabaja en serio.
+      </p>
+      <div class="lp-hero-notice">
+        <span class="lp-hero-notice-icon">💻</span>
+        <span>
+          Mejor experiencia en <strong>computadora</strong> ·
+          funciona en tablet · móvil sigue evolucionando.
+        </span>
+      </div>
+      <div class="lp-hero-ctas">
+        <a class="lp-btn lp-btn-primary" href="#opciones">
+          Ver las dos versiones
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NÚCLEO 3D — transición visual entre hero y opciones -->
+  <section class="lp-core-showcase" aria-hidden="true">
+    <div class="lp-core-showcase-halo"></div>
+    <canvas id="lp-core-canvas"></canvas>
+  </section>
+
+  <!-- 2 PRODUCTOS — el corazón del landing -->
+  <section class="lp-products" id="opciones">
+    <div class="lp-products-inner">
+
+      <div class="lp-section-head">
+        <div class="lp-section-eyebrow">DOS FORMAS DE EMPEZAR</div>
+        <h2 class="lp-section-title">
+          Elija cómo quiere<br>
+          <span class="lp-grad">acompañarse de JARVIS.</span>
+        </h2>
+        <p class="lp-section-sub">
+          Una versión para conocerlo a su ritmo. Otra para quienes ya
+          decidieron que quieren toda su capacidad.
+        </p>
+      </div>
+
+      <div class="lp-products-grid">
+
+        <!-- ============= JARVIS FREE ============= -->
+        <div class="lp-product-card">
+          <div class="lp-product-image lp-product-image-free">
+            <div class="lp-product-image-content">
+              <div class="lp-product-image-glow"></div>
+              <div class="lp-product-image-text">JARVIS</div>
+              <div class="lp-product-image-edition">FREE</div>
+            </div>
+          </div>
+          <div class="lp-product-body">
+            <div class="lp-product-tag lp-product-tag-free">GRATUITO</div>
+            <h3 class="lp-product-title">JARVIS</h3>
+            <div class="lp-product-price lp-product-price-free">
+              <span class="lp-product-price-amount">$0</span>
+            </div>
+            <div class="lp-product-price-sub">Sin tarjeta · Acceso inmediato</div>
+
+            <p class="lp-product-desc">
+              La forma más sencilla de descubrir cómo se siente
+              trabajar con un asistente de IA bien diseñado. Sin
+              compromiso, sin instalación, abierto desde el navegador
+              en cualquier dispositivo.
+            </p>
+            <p class="lp-product-desc">
+              Está pensado para que cualquier persona pueda probarlo,
+              conocer su tono, escuchar su voz y entender qué tipo de
+              experiencia entregamos antes de decidir si quiere ir más
+              allá.
+            </p>
+
+            <div class="lp-product-features-title">Lo que recibe</div>
+            <ul class="lp-product-features">
+              <li>
+                <span class="lp-check">✓</span>
+                <span>Acceso inmediato desde cualquier navegador (PC, tablet, móvil)</span>
+              </li>
+              <li>
+                <span class="lp-check">✓</span>
+                <span>Conversación natural con su asistente IA</span>
+              </li>
+              <li>
+                <span class="lp-check">✓</span>
+                <span>Funcionalidades esenciales para probar el producto</span>
+              </li>
+              <li>
+                <span class="lp-check">✓</span>
+                <span>Sin instalación, sin descargas, sin tarjeta de crédito</span>
+              </li>
+              <li>
+                <span class="lp-check">✓</span>
+                <span>Usa su propia llave gratuita de IA (privacidad total)</span>
+              </li>
+              <li>
+                <span class="lp-check">✓</span>
+                <span>Voz natural integrada — funcional para conversar</span>
+              </li>
+              <li>
+                <span class="lp-check">✓</span>
+                <span>Actualizaciones esenciales · siempre al día</span>
+              </li>
+            </ul>
+
+            <a class="lp-btn lp-btn-ghost lp-btn-full" href="/jarvis/">
+              Empezar gratis
+            </a>
+
+            <a class="lp-product-detail-link" href="./detalles.html">
+              Ver detalles completos →
+            </a>
+          </div>
+        </div>
+
+        <!-- ============= JARVIS PRO ============= -->
+        <div class="lp-product-card lp-product-card-pro">
+          <div class="lp-product-card-glow"></div>
+          <div class="lp-product-image lp-product-image-pro">
+            <div class="lp-product-image-content">
+              <div class="lp-product-image-glow lp-product-image-glow-pro"></div>
+              <div class="lp-product-image-text">JARVIS</div>
+              <div class="lp-product-image-edition lp-product-image-edition-pro">PRO</div>
+            </div>
+          </div>
+          <div class="lp-product-body">
+            <div class="lp-product-tag lp-product-tag-pro">PRO · FUNDADOR</div>
+            <h3 class="lp-product-title">JARVIS Pro</h3>
+            <div class="lp-product-price">
+              <span class="lp-product-price-currency">$</span>
+              <span class="lp-product-price-amount">297</span>
+              <span class="lp-product-price-currency-tag">USD</span>
+            </div>
+            <div class="lp-product-price-sub">Precio fundador · Pago único · Acceso permanente</div>
+            <div class="lp-product-price-currency-note">
+              ⓘ Verá el equivalente exacto en su moneda local al pagar
+            </div>
+
+            <!-- Escalera transparente de precios -->
+            <div class="lp-ladder">
+              <div class="lp-ladder-title">📈 EL PRECIO SUBE CON CADA ACTUALIZACIÓN</div>
+              <div class="lp-ladder-list">
+                <div class="lp-ladder-item is-current">
+                  <div class="lp-ladder-dot"></div>
+                  <div class="lp-ladder-body">
+                    <div class="lp-ladder-step">Fundador <span class="lp-ladder-now">· ahora</span></div>
+                    <div class="lp-ladder-price-current">$297</div>
+                  </div>
+                </div>
+                <div class="lp-ladder-item">
+                  <div class="lp-ladder-dot"></div>
+                  <div class="lp-ladder-body">
+                    <div class="lp-ladder-step">Desde MARK 6 en adelante</div>
+                    <div class="lp-ladder-price">$499</div>
+                  </div>
+                </div>
+                <div class="lp-ladder-item">
+                  <div class="lp-ladder-dot"></div>
+                  <div class="lp-ladder-body">
+                    <div class="lp-ladder-step">Desde Mission Control 2.0 en adelante</div>
+                    <div class="lp-ladder-price">$699</div>
+                  </div>
+                </div>
+                <div class="lp-ladder-item lp-ladder-item-end">
+                  <div class="lp-ladder-dot"></div>
+                  <div class="lp-ladder-body">
+                    <div class="lp-ladder-step">Precio estable final</div>
+                    <div class="lp-ladder-price">$999</div>
+                  </div>
+                </div>
+              </div>
+              <div class="lp-ladder-foot">
+                Fundadores aseguran <strong>$297 para siempre</strong>.
+              </div>
+            </div>
+
+            <p class="lp-product-desc">
+              La versión completa de JARVIS — todas las capacidades
+              actuales, más todas las actualizaciones futuras
+              incluidas, con un solo pago.
+            </p>
+
+            <div class="lp-product-features-title">Lo que recibe</div>
+            <ul class="lp-product-features">
+              <li>
+                <span class="lp-check">✓</span>
+                <span>Todas las capacidades de la versión gratuita, sin limitaciones</span>
+              </li>
+              <li>
+                <span class="lp-check">✓</span>
+                <span>Funcionalidades avanzadas exclusivas de Pro</span>
+              </li>
+              <li>
+                <span class="lp-check">✓</span>
+                <span>Voz cinematográfica de alta calidad</span>
+              </li>
+              <li>
+                <span class="lp-check">✓</span>
+                <span>Centro de operaciones avanzado con estructura modular</span>
+              </li>
+              <li>
+                <span class="lp-check">✓</span>
+                <span>Acceso a la comunidad privada de fundadores <strong style="color:#7ee8ff;">+ sorpresas exclusivas</strong> reservadas solo para este círculo</span>
+              </li>
+              <li>
+                <span class="lp-check">✓</span>
+                <span>Soporte directo de nuestro equipo</span>
+              </li>
+              <li>
+                <span class="lp-check">✓</span>
+                <span>2 dispositivos simultáneos (PC + tablet)</span>
+              </li>
+              <li>
+                <span class="lp-check">✓</span>
+                <span>Todas las actualizaciones futuras incluidas — <strong style="color:#7ee8ff;">features grandes y mejoras profundas</strong></span>
+              </li>
+            </ul>
+
+            <a class="lp-btn lp-btn-primary lp-btn-full" href="https://checkout.dodopayments.com/buy/pdt_0NflyAiUJRXIYzCrOG7i3?quantity=1&redirect_url=https://dannyelarquitecto.com%2Fjarvis%2F&showDiscounts=true">
+              Acceder a JARVIS Pro
+            </a>
+
+            <div class="lp-purchase-fineprint">
+              Al comprar acepta los
+              <a href="./legal.html" target="_blank" rel="noopener noreferrer">términos de uso</a>.
+            </div>
+
+            <a class="lp-product-detail-link" href="./detalles.html">
+              Ver detalles completos →
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="lp-products-note">
+        Estamos en evolución constante. Nuevas funcionalidades llegan
+        cada cierto tiempo — los usuarios Pro las reciben automáticamente.
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============= FAQ — Preguntas frecuentes ============= -->
+  <section class="lp-faq" id="faq">
+    <div class="lp-faq-inner">
+
+      <div class="lp-section-head">
+        <div class="lp-section-eyebrow">PREGUNTAS COMUNES</div>
+        <h2 class="lp-section-title">
+          Lo que <span class="lp-grad">probablemente se pregunta.</span>
+        </h2>
+        <p class="lp-section-sub">
+          Si no encuentra su duda aquí, escríbame por Instagram
+          <a href="https://instagram.com/danny_elarquitecto" target="_blank" rel="noopener noreferrer" style="color:#7ee8ff;">@danny_elarquitecto</a>
+          — respondo personalmente.
+        </p>
+      </div>
+
+      <div class="lp-faq-list">
+
+        <details class="lp-faq-item">
+          <summary>
+            <span class="lp-faq-q">¿En qué moneda es el precio?</span>
+            <span class="lp-faq-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="lp-faq-a">
+            <strong>$297 USD</strong> es el precio internacional.
+            Al pagar, Dodo Payments detecta automáticamente su país
+            y le muestra el <strong>equivalente exacto en su moneda
+            local</strong> (S/. en Perú, $ MXN en México, € en Europa,
+            etc.). Sin sorpresas — verá el monto final antes de
+            confirmar el pago. Su banco no hace conversiones
+            adicionales.
+          </div>
+        </details>
+
+        <details class="lp-faq-item">
+          <summary>
+            <span class="lp-faq-q">¿Es realmente pago único o me cobran cada mes?</span>
+            <span class="lp-faq-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="lp-faq-a">
+            Pago único, una sola vez. JARVIS Pro <strong>no es suscripción</strong>.
+            Pagó $297 hoy = acceso permanente, incluidas todas las
+            actualizaciones futuras. No le cobran nada más. Su tarjeta
+            queda libre.
+          </div>
+        </details>
+
+        <details class="lp-faq-item">
+          <summary>
+            <span class="lp-faq-q">¿En qué dispositivos funciona?</span>
+            <span class="lp-faq-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="lp-faq-a">
+            <strong>Mejor experiencia en computadora</strong> —
+            ahí JARVIS despliega todo su potencial cinematográfico
+            (núcleo 3D, animaciones completas, Mission Control).
+            <strong>También funciona en tablet</strong> de forma fluida.
+            <strong>En móvil funciona pero sigue evolucionando</strong> —
+            recomendamos tablet o computadora para la versión definitiva.
+          </div>
+        </details>
+
+        <details class="lp-faq-item">
+          <summary>
+            <span class="lp-faq-q">¿Cuántos dispositivos puedo usar a la vez?</span>
+            <span class="lp-faq-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="lp-faq-a">
+            <strong>2 dispositivos simultáneos</strong> (típicamente su PC
+            + su tablet). Si activa Pro en un tercer dispositivo, el más
+            antiguo se desconecta automáticamente — estilo Netflix. Puede
+            cambiar de dispositivos las veces que quiera, sin costo.
+          </div>
+        </details>
+
+        <details class="lp-faq-item">
+          <summary>
+            <span class="lp-faq-q">¿Mi llave de IA está segura?</span>
+            <span class="lp-faq-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="lp-faq-a">
+            Sí. JARVIS usa <strong>BYOK</strong> (Bring Your Own Key):
+            usted pega su propia llave gratuita de Google Gemini en su
+            navegador y <strong>nunca sale de su dispositivo</strong>. No la
+            guardamos, no la vemos, no la enviamos a ningún servidor.
+            Privacidad total.
+          </div>
+        </details>
+
+        <details class="lp-faq-item">
+          <summary>
+            <span class="lp-faq-q">¿Cuál es la diferencia real entre Free y Pro?</span>
+            <span class="lp-faq-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="lp-faq-a">
+            <strong>Free</strong> es para que pruebe el producto: voz
+            funcional, funcionalidades esenciales, actualizaciones básicas.
+            <br><br>
+            <strong>Pro</strong> desbloquea todo: voz cinematográfica clonada,
+            Centro de Operaciones avanzado (Mission Control), acceso a la
+            comunidad privada de fundadores con sorpresas exclusivas, 2
+            dispositivos simultáneos, y todas las grandes actualizaciones
+            futuras.
+          </div>
+        </details>
+
+        <details class="lp-faq-item">
+          <summary>
+            <span class="lp-faq-q">¿Por qué entrar ahora y no esperar?</span>
+            <span class="lp-faq-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="lp-faq-a">
+            JARVIS está en construcción activa — usted entra en una
+            <strong>etapa temprana</strong>, viendo cómo evoluciona desde
+            adentro. El precio fundador de $297 se reserva para quienes
+            apuestan ahora; con cada MARK liberado, el precio sube.
+            Comprar hoy = quedarse con $297 para siempre + recibir
+            TODAS las actualizaciones futuras incluidas.
+          </div>
+        </details>
+
+        <details class="lp-faq-item">
+          <summary>
+            <span class="lp-faq-q">¿Cuándo sube el precio?</span>
+            <span class="lp-faq-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="lp-faq-a">
+            El precio fundador <strong>$297</strong> es solo hoy. Con cada
+            MARK liberado, el precio sube: $499 desde MARK 6, $699 desde
+            Mission Control 2.0, $999 precio estable final. Los que
+            compraron como fundadores <strong>conservan $297 para siempre</strong>
+            y reciben TODAS las actualizaciones futuras incluidas.
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Hardening anti-copia (no es invencible pero frena al 90% de copiadores casuales) -->
+  <script>
+  (function(){
+    // 1. Bloquear menú contextual (clic derecho)
+    document.addEventListener('contextmenu', function(e){ e.preventDefault(); }, false);
+    // 2. Bloquear atajos comunes de devtools / ver código fuente
+    document.addEventListener('keydown', function(e){
+      var k = e.key, c = (e.ctrlKey || e.metaKey), s = e.shiftKey;
+      // F12, Ctrl+Shift+I/J/C, Ctrl+U
+      if (k === 'F12' ||
+          (c && s && (k === 'I' || k === 'i' || k === 'J' || k === 'j' || k === 'C' || k === 'c')) ||
+          (c && (k === 'U' || k === 'u'))) {
+        e.preventDefault(); e.stopPropagation(); return false;
+      }
+    }, false);
+    // 3. Bloquear arrastre de imágenes / canvas
+    document.addEventListener('dragstart', function(e){ e.preventDefault(); }, false);
+    // 4. Detección de devtools abierto (heurística: ventana mucho más pequeña que la pantalla)
+    var _devtoolsWarned = false;
+    setInterval(function(){
+      var dw = window.outerWidth - window.innerWidth;
+      var dh = window.outerHeight - window.innerHeight;
+      if ((dw > 220 || dh > 220) && !_devtoolsWarned) {
+        _devtoolsWarned = true;
+        // No bloqueamos, solo dejamos huella en consola para disuadir
+        try { console.clear(); console.log('%cJARVIS · Acceso restringido', 'color:#7ee8ff;font-size:24px;font-weight:bold'); } catch(_){}
+      }
+    }, 1500);
+  })();
+  </script>
+
+  <!-- Landing JS: orb + starfield -->
+  <script type="module" src="/src/landing.js"></script>
+
+  <!-- FOOTER -->
+  <footer class="lp-footer">
+    <div class="lp-footer-inner">
+      <div class="lp-brand">
+        <span class="lp-brand-dot"></span>
+        <span class="lp-brand-name">JARVIS</span>
+      </div>
+      <div class="lp-footer-text">
+        Una creación de <strong>Danny el Arquitecto</strong> · MARK 5 · 2026
+      </div>
+      <div class="lp-footer-legal">
+        <a href="./legal.html">Avisos legales</a>
+      </div>
+      <div class="lp-footer-disclaimer">
+        JARVIS Pro es producto independiente. No está afiliado, patrocinado
+        ni aprobado por Marvel Entertainment, The Walt Disney Company,
+        ni ninguna de sus filiales. "J.A.R.V.I.S." es un personaje ficticio
+        del universo Marvel; la referencia es solo homenaje cultural.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
